@@ -1,18 +1,7 @@
-"use client";
-import About from "@/components/about";
-import Contact from "@/components/contact";
-import Hero from "@/components/hero";
-import Portfolio from "@/components/portfolio";
-import Skills from "@/components/skills";
+import LampView from "@/components/lamp/lamp-view";
 
-export default function Home() {
-  return (
-    <main className="bg-neutral-200">
-      <Hero />
-      <About />
-      <Skills />
-      <Portfolio />
-      <Contact />
-    </main>
-  );
+export const viewport = { themeColor: "#2318c4" };
+
+export default function Page() {
+  return <LampView />;
 }

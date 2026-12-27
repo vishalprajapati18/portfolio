@@ -1,24 +1,41 @@
 import "./globals.css";
-import Header from "@/components/header";
-import Footer from "@/components/footer";
-import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
+import ViewSwitcher from "@/components/shared/view-switcher";
+import { siteUrl } from "@/lib/site";
+import { profile } from "@/data/profile";
 
-const inter = Inter({ subsets: ["latin"] });
+const title = "Vishal Prajapati | Backend Engineer, Node.js and Payments";
 
 export const metadata = {
-  title: "Vishal Prajapati",
-  description: "Software solutions combining creativity, precision, and technical expertise.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description: profile.description,
+  applicationName: profile.name,
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
+  // Every view shows the same person and work, so they share one canonical URL.
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "profile",
+    firstName: "Vishal",
+    lastName: "Prajapati",
+    url: "/",
+    siteName: profile.name,
+    title,
+    description: profile.description,
+    locale: "en_IN",
+  },
+  twitter: { card: "summary_large_image", title, description: profile.description },
+  robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={inter.className}>
-        <Header />
+      <body>
         {children}
-        <Footer />
-        <Analytics />
+        <ViewSwitcher />
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );
