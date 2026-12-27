@@ -1,0 +1,90 @@
+.switcher {
+  --bg: #fff;
+  --ink: #2318c4;
+  --on: #2318c4;
+  --on-ink: #fff;
+  position: fixed;
+  z-index: 50;
+  top: max(16px, env(safe-area-inset-top));
+  right: 16px;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 600 14px/1 system-ui, sans-serif;
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+.switcher[data-view="tin"] {
+  --bg: #fffdf6;
+  --ink: #2b3a4a;
+  --on: #c93f2b;
+  box-shadow: 0 1px 2px rgb(40 70 90 / 0.25), 0 8px 20px -8px rgb(40 70 90 / 0.4);
+}
+.switcher[data-view="game"] {
+  --bg: #111214;
+  --ink: #a2a5ab;
+  --on: #26282d;
+  --on-ink: #fff;
+  box-shadow: 0 0 0 1px #26282d;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px 0 9px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.item svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.item[aria-current] {
+  background: var(--on);
+  color: var(--on-ink);
+}
+.item:focus-visible {
+  outline: 2px solid var(--on);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .item:not([aria-current]):hover {
+    background: color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+}
+@media (max-width: 600px) {
+  .switcher {
+    right: 12px;
+    top: max(12px, env(safe-area-inset-top));
+  }
+  .item {
+    min-width: 44px;
+    min-height: 40px;
+    justify-content: center;
+    padding: 0 10px;
+  }
+  .item:not([aria-current]) span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+:global(html[data-playing]) .switcher {
+  display: none;
+}
+@media print {
+  .switcher {
+    display: none;
+  }
+}
